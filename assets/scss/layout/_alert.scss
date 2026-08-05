@@ -1,3 +1,5 @@
+@use "../abstracts/mixins" as *;
+
 // for single stripped down pages. e.g. thank-you and error pp. etc.
 .alert-box {
   padding: 20rem;

@@ -1,3 +1,6 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
 body {
   font-family: $default-font;
   line-height: 1.7;
