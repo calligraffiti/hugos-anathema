@@ -13,7 +13,12 @@
     <link href="/font/Montserrat-Light.css" rel="stylesheet"/>
     <link href="/font/Montserrat-Medium.css" rel="stylesheet"/>
 
-    <link rel="stylesheet" href="/css/style.css">
+    {{ $options := dict
+      "targetPath" "css/style.css"
+      "outputStyle" (cond hugo.IsDevelopment "expanded" "compressed")
+      "transpiler" "dartsass"
+    }}
+    {{ $style := resources.Get "scss/main.scss" | css.Sass $options }}
+    <link rel="stylesheet" href="{{ $style.RelPermalink }}">
 
-    <title>{{ .Site.Title }}</title>
   </head>
