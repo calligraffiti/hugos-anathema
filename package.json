@@ -9,6 +9,7 @@
     "build": "hugo --minify"
   },
   "devDependencies": {
-    "hugo-extended": "^0.164.0"
+    "hugo-extended": "^0.164.0",
+    "sass-embedded": "^1.100.0"
   }
 }
