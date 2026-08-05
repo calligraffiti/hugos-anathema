@@ -5,7 +5,7 @@
 Styles are written in SASS, scss format. The files are organized in module/component style. Feel free to throw out and reorganize.
 
 ## Requirements
-This app requires [Node.js](https://nodejs.org/en/download/) packages to compile the source code and generate files. This repository automatically pushes changes to the live site. Please edit locally or on a branch to confirm your changes build properly before pushing your changes to the Master branch.
+This app requires [Node.js](https://nodejs.org/en/download/) packages to compile the source code and generate files. This repository automatically pushes changes to the live site. Please edit locally or on a branch to confirm your changes build properly before pushing your changes to the main branch.
 
 To check if you have [Node.js](https://nodejs.org) installed, run this command in your [terminal](https://en.wikipedia.org/wiki/Terminal_emulator):<br>
 `node -v`
@@ -16,26 +16,40 @@ To confirm that you have [npm](https://www.npmjs.com/) installed you can run thi
 ---
 
 ## Install Instructions
-Install provided packages or substitute your own:
+Install the provided packages, or substitute your own. `npm install` pulls in the Hugo extended binary and the Dart Sass transpiler used to compile the styles:
+
 `npm install`
 
 ### Hugo
 A static site generator, [Hugo](https://gohugo.io), is used to quickly edit and generate content.
 
-To start a local server run this command:<br>
+To start a local server with live reload, run this command:<br>
 `npm start`
 
-Then navigate to `localhost:1313` in your browser to view a live local server with the running app.
+(Equivalently, `npm run devserver`.) Then navigate to `localhost:1313` in your browser to view a live local server with the running app.
+
+To build the production site, run:<br>
+`npm run build`
+
+The compiled site — including the stylesheet compiled from `assets/scss` — is written to the `public` directory.
 
 For more information visit the [Hugo Documentation](https://gohugo.io/getting-started/) for more information.
 
 ### CSS
-Styles are written in SCSS. Run `npm run-script watch:sass` to to preview your changes and, `npm run-script build` to compile, concatenate and minimize all your styles into one style sheet.
+Styles are written in SCSS in the `assets/scss` directory. Hugo compiles them natively with the Dart Sass transpiler on every build — there is no separate build step. `hugo server` recompiles on change, and `npm run build` emits a minified site including the compiled stylesheet at `public/css/style.css`.
+
+Run Hugo through the npm scripts (e.g. `npm start`) so the `sass-embedded` Dart Sass binary on `node_modules/.bin` is on your PATH. A plain `hugo` invocation outside of npm would need Dart Sass installed system-wide.
 
 ## Directory Structure
 ```
 ├── archetypes                // templates used to generate new pages
-├── [] content.toml           // file used to set hugo app settings, meta, menu, etc.
+├── assets/scss               // app scss styles (compiled by Hugo to public/css)
+|   ├── abstracts             // - functions, variables and mixins
+|   ├── base                  // - base elements, typography & utilities
+|   ├── components            // - styles for reusable components
+|   ├── layout                // - layout specific styling
+|   ├── pages                 // - page specific styling
+├── config.toml               // file used to set hugo app settings, meta, menu, etc.
 ├── content                   // app content or pages
 |   ├── directory             // use sub-directories to create sections. E.g. /blog
 ├── data                      // data content yaml files (mostly for index content)
@@ -46,18 +60,10 @@ Styles are written in SCSS. Run `npm run-script watch:sass` to to preview your c
 |   ├── directory             // - use sub-directories for section layouts
 ├── public                    // build directory
 ├── [] package.json           // file containing required node packages and build instructions
-├── sass                      // app scss styles
-|   ├── abstracts             // - fuctions, variables and mixins
-|   ├── base                  // - base elements, typography & utilities
-|   ├── components            // - styles for reusable components
-|   ├── layout                // - layout specific styling
-|   ├── pages                 // - page specific styling
 ├── static                    // static assets
-|   ├── css                   // - where compiled style.css is built to
 |   ├── fonts                 // - web fonts
 |   ├── img                   // - app image directory
 |   ├── js                    // - javascript files
-├── themes                    // empty directory no hugo themes
 ```
 
 ## License
