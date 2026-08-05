@@ -1,12 +1,10 @@
-baseURL = "http://newsite.org/"
-languageCode = "en-us"
+baseURL = "https://newsite.org/"
+locale = "en-us"
 title = "Hugo's Antathema"
 copyright = "Victor Hugo"
 
-[markup]
-  defaultMarkdownHandler = "goldmark"
-  [markup.goldmark.renderer]
-    unsafe = true
+[markup.goldmark.renderer]
+  unsafe = true
 
 [params]
   AuthorName = "Rocketroom - https://rocketroom.com"
