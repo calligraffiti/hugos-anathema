@@ -5,3 +5,10 @@ function closeNav() {
     inputs[i].checked = false
   }
 }
+
+document.addEventListener('DOMContentLoaded', function () {
+  var links = document.querySelectorAll('.navigation__list .navigation__link')
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', closeNav)
+  }
+})
