@@ -32,3 +32,8 @@ Thumbs.db
 /resources/
 .hugo_build.lock
 .tmp
+
+# Environment files (OAuth secrets, API keys) #
+.env
+.env.local
+.env.production
